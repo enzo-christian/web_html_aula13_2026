@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Convidados</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .campo { margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+    <script>
+        window.onload = inicio;
+        
+        // Inicializando o Set para armazenar os convidados de forma única
+        let listaConvidados = new Set();
+
+        function inicio() {
+            document.getElementById('btnConvidar').addEventListener('click', adicionarConvidado);
+        }
+
+        function adicionarConvidado() {
+            let nome = document.getElementById('nome').value;
+            let sexo = document.getElementById('sexo').value;
+            let email = document.getElementById('email').value;
+
+            // Transforma os dados em uma linha de texto única para validação interna do Set
+            let chaveConvidado = `${nome}||${sexo}||${email}`;
+
+            listaConvidados.add(chaveConvidado);
+            atualizarTabela();
+            
+            document.getElementById('nome').value = "";
+            document.getElementById('email').value = "";
+        }
+
+        function atualizarTabela() {
+            let tabela = document.getElementById('corpoTabela');
+            tabela.innerHTML = "";
+
+            listaConvidados.forEach(function(convidado) {
+                // Divide a string novamente para montar as colunas da tabela
+                let dados = convidado.split('||');
+                tabela.innerHTML += `<tr>
+                    <td>${dados[0]}</td>
+                    <td>${dados[1]}</td>
+                    <td>${dados[2]}</td>
+                </tr>`;
+            });
+        }
+    </script>
+</head>
+
+<body>
+    <h2>🎉 Cadastro de Convidados</h2>
+    <div class="campo">
+        <label>Nome:</label> <input type="text" id="nome">
+    </div>
+    <div class="campo">
+        <label>Sexo:</label>
+        <select id="sexo">
+            <option value="M">Masculino</option>
+            <option value="F">Feminino</option>
+        </select>
+    </div>
+    <div class="campo">
+        <label>E-mail:</label> <input type="email" id="email">
+    </div>
+    <button id="btnConvidar">Adicionar Convidado</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Sexo</th>
+                <th>E-mail</th>
+            </tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+    </table>
+</body>
+
+</html>

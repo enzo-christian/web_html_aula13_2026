@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estacionamento - Cadastro de Carro</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .campo { margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+    <script>
+        window.onload = inicio;
+        let patio = [];
+
+        function inicio() {
+            document.getElementById('btnEntrada').addEventListener('click', registrarEntrada);
+        }
+
+        function registrarEntrada() {
+            let placa = document.getElementById('placa').value;
+            let marca = document.getElementById('marca').value;
+            let modelo = document.getElementById('modelo').value;
+            
+            // Cria o objeto Date para capturar a hora atual do sistema
+            let agora = new Date();
+            let horaFormatada = agora.toLocaleTimeString('pt-BR');
+
+            // Criação do objeto carro com as propriedades coletadas
+            let carro = {
+                placa: placa,
+                marca: marca,
+                modelo: modelo,
+                entrada: horaFormatada
+            };
+
+            patio.push(carro);
+            atualizarTabela();
+            limparCampos();
+        }
+
+        function atualizarTabela() {
+            let tabela = document.getElementById('corpoTabela');
+            tabela.innerHTML = "";
+
+            patio.forEach(function(carro) {
+                tabela.innerHTML += `<tr>
+                    <td>${carro.entrada}</td>
+                    <td>${carro.placa}</td>
+                    <td>${carro.marca}</td>
+                    <td>${carro.modelo}</td>
+                </tr>`;
+            });
+        }
+
+        function limparCampos() {
+            document.getElementById('placa').value = "";
+            document.getElementById('marca').value = "";
+            document.getElementById('modelo').value = "";
+        }
+    </script>
+</head>
+
+<body>
+    <h2>🚗 Controle de Estacionamento</h2>
+    <div class="campo">
+        <label>Placa:</label> <input type="text" id="placa">
+    </div>
+    <div class="campo">
+        <label>Marca:</label> <input type="text" id="marca">
+    </div>
+    <div class="campo">
+        <label>Modelo:</label> <input type="text" id="modelo">
+    </div>
+    <button id="btnEntrada">Registrar Entrada</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Horário de Entrada</th>
+                <th>Placa</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+            </tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+    </table>
+</body>
+
+</html>
